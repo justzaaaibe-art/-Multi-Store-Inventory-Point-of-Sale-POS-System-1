@@ -1,6 +1,5 @@
 #ifndef PRODUCT_H
 #define PRODUCT_H
-
 #include <iostream>
 #include <string>
 using namespace std;
@@ -27,13 +26,13 @@ public:
 };
 class ElectronicProduct : public Product {
 private:
-    int warrantyMonths; 
+    int warrantyMonths;
 public:
     ElectronicProduct(int i, string n, int s, int w) : Product(i, n, s) {
         warrantyMonths = w;
     }
     ~ElectronicProduct() {
-        cout << "ElectronicProduct warranty record closed.\n";
+        cout << "ElectronicProduct record closed.\n";
     }
     void setWarranty(int w) { warrantyMonths = w; }
     int getWarranty() { return warrantyMonths; }
