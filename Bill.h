@@ -1,14 +1,15 @@
 #ifndef BILL_H
 #define BILL_H
-
 #include <iostream>
+#include <string>
+#include "Payment.h"
 using namespace std;
 class Bill {
 private:
     int billId;
     double amount;
     double tax;
-    Payment pay; 
+    Payment pay;
 public:
     Bill(int id, double amt, double t, int tid, string method, string status)
         : billId(id), amount(amt), tax(t), pay(tid, method, status) {}
@@ -24,7 +25,7 @@ public:
         pay.setStatus(s);
     }
     int getBillId() { return billId; }
-    double getFinalTotal() { return amount + tax; } // Total bill calculate kar ke deta hai
+    double getFinalTotal() { return amount + tax; }
     void showPaymentInfo() {
         cout << "Payment #" << pay.getTransactionId()
              << " (" << pay.getMethod() << ") - Status: " << pay.getStatus() << endl;
