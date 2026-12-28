@@ -1,3 +1,10 @@
+#include<iostream>
+#include "Product.h"
+#include "Bill.h"
+#include "PurchaseOrder.h"
+#include "Payment.h"
+#include "SalesReport.h"
+using namespace std;
 int main() {
     ElectronicProduct laptop(0, "None", 0, 0);
     PurchaseOrder po1(0, "None", 0, &laptop); 
@@ -96,3 +103,4 @@ int main() {
     } while (choice != 5);
     return 0;
 }
+#endif
