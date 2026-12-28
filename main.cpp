@@ -1,25 +1,28 @@
-#include<iostream>
+#include <iostream>
+#include <vector>
+#include <string>
 #include "Product.h"
+#include "Payment.h"
 #include "Bill.h"
 #include "PurchaseOrder.h"
-#include "Payment.h"
 #include "SalesReport.h"
 using namespace std;
 int main() {
-    ElectronicProduct laptop(0, "None", 0, 0);
-    PurchaseOrder po1(0, "None", 0, &laptop); 
-    Bill b1(0, 0.0, 0.0, 0, "None", "Pending");
+    vector<ElectronicProduct> products;
+    vector<PurchaseOrder> orders;
+    vector<Bill> bills;
     SalesReport report(0, 0.0);
-    int choice; 
+    int choice;
     do {
         cout << "\n=========================================\n";
         cout << "    POS & INVENTORY SYSTEM MENU          \n";
         cout << "=========================================\n";
-        cout << "1. Product & Warranty (Inheritance)\n";
-        cout << "2. Purchase Order (Aggregation)\n";
-        cout << "3. Billing & Payment (Composition)\n";
-        cout << "4. Sales Report (Association)\n";
-        cout << "5. Exit\n";
+        cout << "1. Add Product & Warranty (Inheritance)\n";
+        cout << "2. Create Purchase Order (Aggregation)\n";
+        cout << "3. Create Bill & Payment (Composition)\n";
+        cout << "4. Add Last Bill to Sales Report (Association)\n";
+        cout << "5. View All Records\n";
+        cout << "6. Exit\n";
         cout << "Enter your choice: ";
         cin >> choice;
         cout << endl;
@@ -30,22 +33,20 @@ int main() {
                 cout << "Enter Product ID: ";
                 cin >> id;
                 cout << "Enter Product Name: ";
-                getline(cin >> ws, name); 
+                getline(cin >> ws, name);
                 cout << "Enter Stock: ";
                 cin >> stock;
                 cout << "Enter Warranty (months): ";
                 cin >> warranty;
-                laptop.setId(id);
-                laptop.setName(name);
-                laptop.setStock(stock);
-                laptop.setWarranty(warranty);
-                cout << "-> Saved: " << laptop.getName()
-                     << " (ID: " << laptop.getId()
-                     << ") | Stock: " << laptop.getStock()
-                     << " | Warranty: " << laptop.getWarranty() << " months\n";
+                products.push_back(ElectronicProduct(id, name, stock, warranty));
+                cout << "-> Product added!\n";
                 break;
             }
             case 2: {
+                if (products.empty()) {
+                    cout << "-> Pehle Option 1 se koi Product add karo!\n";
+                    break;
+                }
                 int po, qty;
                 string supplier;
                 cout << "Enter PO Number: ";
@@ -54,9 +55,8 @@ int main() {
                 getline(cin >> ws, supplier);
                 cout << "Enter Order Quantity: ";
                 cin >> qty;
-                po1.setPoDetails(po, supplier, qty);
-                cout << "-> ";
-                po1.showOrderDetails();
+                orders.push_back(PurchaseOrder(po, supplier, qty, &products.back()));
+                cout << "-> Purchase Order created for: " << products.back().getName() << endl;
                 break;
             }
             case 3: {
@@ -75,32 +75,51 @@ int main() {
                 cin >> method;
                 cout << "Enter Payment Status (Pending/Approved): ";
                 cin >> status;
-                b1.setBillId(bId);
-                b1.setAmount(amt);
-                b1.setTax(tax);
-                b1.setPaymentDetails(tid, method, status);
-                cout << "-> Bill #" << b1.getBillId()
-                     << " | Total: $" << b1.getFinalTotal() << endl;
-                cout << "-> ";
-                b1.showPaymentInfo();
+                bills.push_back(Bill(bId, amt, tax, tid, method, status));
+                cout << "-> Bill #" << bId << " saved! Total: $" << bills.back().getFinalTotal() << endl;
                 break;
             }
             case 4: {
+                if (bills.empty()) {
+                    cout << "-> Pehle Option 3 se koi Bill banao!\n";
+                    break;
+                }
                 int qty;
-                cout << "Enter quantity sold for current bill: ";
+                cout << "Enter quantity sold for last bill: ";
                 cin >> qty;
-                report.addBillToReport(b1, qty);
-                cout << "-> Total Items Sold: " << report.getTotalItemsSold()
+                report.addBillToReport(bills.back(), qty);
+                cout << "-> Report Updated | Total Items Sold: " << report.getTotalItemsSold()
                      << " | Total Revenue: $" << report.getTotalRevenue() << endl;
                 break;
             }
-            case 5:
+            case 5: {
+                cout << "--- PRODUCTS (" << products.size() << ") ---\n";
+                for (int i = 0; i < products.size(); i++) {
+                    cout << products[i].getId() << " | " << products[i].getName()
+                         << " | Stock: " << products[i].getStock()
+                         << " | Warranty: " << products[i].getWarranty() << "m\n";
+                }
+                cout << "\n--- PURCHASE ORDERS (" << orders.size() << ") ---\n";
+                for (int i = 0; i < orders.size(); i++) {
+                    orders[i].showOrderDetails();
+                }
+                cout << "\n--- BILLS (" << bills.size() << ") ---\n";
+                for (int i = 0; i < bills.size(); i++) {
+                    cout << "Bill #" << bills[i].getBillId()
+                         << " | Total: $" << bills[i].getFinalTotal() << " | ";
+                    bills[i].showPaymentInfo();
+                }
+                cout << "\n--- SALES REPORT ---\n";
+                cout << "Items Sold: " << report.getTotalItemsSold()
+                     << " | Revenue: $" << report.getTotalRevenue() << endl;
+                break;
+            }
+            case 6:
                 cout << "Exiting system...\n";
                 break;
             default:
-                cout << "Invalid choice! Please select 1 to 5.\n";
+                cout << "Invalid choice! Please select 1 to 6.\n";
         }
-    } while (choice != 5);
+    } while (choice != 6);
     return 0;
 }
-#endif
