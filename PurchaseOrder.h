@@ -1,14 +1,15 @@
 #ifndef PURCHASEORDER_H
 #define PURCHASEORDER_H
- #include<iostream>
-#include<string>
+#include <iostream>
+#include <string>
+#include "Product.h"
 using namespace std;
 class PurchaseOrder {
 private:
     int poNumber;
     string supplierName;
     int orderQty;
-    Product* product; 
+    Product* product;
 public:
     PurchaseOrder(int po, string name, int qty, Product* p) {
         poNumber = po;
@@ -19,15 +20,10 @@ public:
     ~PurchaseOrder() {
         cout << "Purchase Order closed.\n";
     }
-    void setPoDetails(int po, string name, int qty) {
-        poNumber = po;
-        supplierName = name;
-        orderQty = qty;
-    }
     void showOrderDetails() {
         cout << "PO #" << poNumber << " | Supplier: " << supplierName
              << " | Qty: " << orderQty
-             << " | Ordered Item: " << product->getName() << endl;
+             << " | Item: " << product->getName() << endl;
     }
 };
 #endif
