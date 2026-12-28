@@ -1,119 +1,98 @@
-#include <iostream>
-#include <string>
-#include "Product.h"
-#include "Bill.h"
-#include "PurchaseOrder.h"
-#include "Payment.h"
-#include "SalesReport.h"
-using namespace std;
-
 int main() {
-    cout << "=========================================\n";
-    cout << "       RETAIL MANAGEMENT SYSTEM          \n";
-    cout << "=========================================\n\n";
-
-    // --- 1. Product & Inventory (Member 1) ---
-    int pId, pStock, newStock;
-    string pName;
-    cout << "[1] PRODUCT & INVENTORY\n";
-    cout << "Enter Product ID: ";
-    cin >> pId;
-    cout << "Enter Product Name (one word): ";
-    cin >> pName;
-    cout << "Enter Initial Stock: ";
-    cin >> pStock;
-
-    Product p1(pId, pName, pStock);
-    cout << "Enter Updated Stock: ";
-    cin >> newStock;
-    p1.setStock(newStock);
-
-    cout << "-> Saved: " << p1.getName() << " (ID: " << p1.getId() 
-         << ") | Stock: " << p1.getStock() << "\n\n";
-
-
-    // --- 2. Billing & Checkout (Member 2) ---
-    int bId;
-    double bAmt, bTax, newAmt;
-    cout << "[2] BILLING & CHECKOUT\n";
-    cout << "Enter Bill ID: ";
-    cin >> bId;
-    cout << "Enter Amount: ";
-    cin >> bAmt;
-    cout << "Enter Tax: ";
-    cin >> bTax;
-
-    Bill b1(bId, bAmt, bTax);
-    cout << "Enter Updated Amount: ";
-    cin >> newAmt;
-    b1.setAmount(newAmt);
-
-    cout << "-> Saved: Bill #" << b1.getBillId() 
-         << " | Final Total: $" << b1.getFinalTotal() << "\n\n";
-
-
-    // --- 3. Supplier & PO (Member 3) ---
-    int poNum, poQty, newQty;
-    string supName;
-    cout << "[3] SUPPLIER & PURCHASE ORDER\n";
-    cout << "Enter PO Number: ";
-    cin >> poNum;
-    cout << "Enter Supplier Name (one word): ";
-    cin >> supName;
-    cout << "Enter Order Quantity: ";
-    cin >> poQty;
-
-    PurchaseOrder po1(poNum, supName, poQty);
-    cout << "Enter Updated Quantity: ";
-    cin >> newQty;
-    po1.setOrderQty(newQty);
-
-    cout << "-> Saved: PO #" << po1.getPoNumber() << " | Supplier: " << po1.getSupplierName() 
-         << " | Qty: " << po1.getOrderQty() << "\n\n";
-
-
-    // --- 4. Payment Gateway (Member 4) ---
-    int tId;
-    string payMethod, payStatus, newStatus;
-    cout << "[4] PAYMENT GATEWAY\n";
-    cout << "Enter Transaction ID: ";
-    cin >> tId;
-    cout << "Enter Method (Cash/Card): ";
-    cin >> payMethod;
-    cout << "Enter Initial Status (Pending/Approved): ";
-    cin >> payStatus;
-
-    Payment pay1(tId, payMethod, payStatus);
-    cout << "Enter Updated Status: ";
-    cin >> newStatus;
-    pay1.setStatus(newStatus);
-
-    cout << "-> Saved: Txn #" << pay1.getTransactionId() << " (" << pay1.getMethod() 
-         << ") | Status: " << pay1.getStatus() << "\n\n";
-
-
-    // --- 5. Sales Analytics (Member 5) ---
-    int soldItems, newItems;
-    double rev, newRev;
-    cout << "[5] SALES ANALYTICS\n";
-    cout << "Enter Total Items Sold: ";
-    cin >> soldItems;
-    cout << "Enter Total Revenue: ";
-    cin >> rev;
-
-    SalesReport report(soldItems, rev);
-    cout << "Enter Updated Items Sold: ";
-    cin >> newItems;
-    cout << "Enter Updated Revenue: ";
-    cin >> newRev;
-    report.setSales(newItems, newRev);
-
-    cout << "-> Saved: Items Sold: " << report.getTotalItemsSold() 
-         << " | Revenue: $" << report.getTotalRevenue() << "\n\n";
-
-
-    cout << "=========================================\n";
-    cout << "     CLOSING SYSTEM (DESTRUCTORS)        \n";
-    cout << "=========================================\n";
+    ElectronicProduct laptop(0, "None", 0, 0);
+    PurchaseOrder po1(0, "None", 0, &laptop); 
+    Bill b1(0, 0.0, 0.0, 0, "None", "Pending");
+    SalesReport report(0, 0.0);
+    int choice; 
+    do {
+        cout << "\n=========================================\n";
+        cout << "    POS & INVENTORY SYSTEM MENU          \n";
+        cout << "=========================================\n";
+        cout << "1. Product & Warranty (Inheritance)\n";
+        cout << "2. Purchase Order (Aggregation)\n";
+        cout << "3. Billing & Payment (Composition)\n";
+        cout << "4. Sales Report (Association)\n";
+        cout << "5. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+        cout << endl;
+        switch (choice) {
+            case 1: {
+                int id, stock, warranty;
+                string name;
+                cout << "Enter Product ID: ";
+                cin >> id;
+                cout << "Enter Product Name: ";
+                getline(cin >> ws, name); 
+                cout << "Enter Stock: ";
+                cin >> stock;
+                cout << "Enter Warranty (months): ";
+                cin >> warranty;
+                laptop.setId(id);
+                laptop.setName(name);
+                laptop.setStock(stock);
+                laptop.setWarranty(warranty);
+                cout << "-> Saved: " << laptop.getName()
+                     << " (ID: " << laptop.getId()
+                     << ") | Stock: " << laptop.getStock()
+                     << " | Warranty: " << laptop.getWarranty() << " months\n";
+                break;
+            }
+            case 2: {
+                int po, qty;
+                string supplier;
+                cout << "Enter PO Number: ";
+                cin >> po;
+                cout << "Enter Supplier Name: ";
+                getline(cin >> ws, supplier);
+                cout << "Enter Order Quantity: ";
+                cin >> qty;
+                po1.setPoDetails(po, supplier, qty);
+                cout << "-> ";
+                po1.showOrderDetails();
+                break;
+            }
+            case 3: {
+                int bId, tid;
+                double amt, tax;
+                string method, status;
+                cout << "Enter Bill ID: ";
+                cin >> bId;
+                cout << "Enter Amount: ";
+                cin >> amt;
+                cout << "Enter Tax: ";
+                cin >> tax;
+                cout << "Enter Transaction ID: ";
+                cin >> tid;
+                cout << "Enter Payment Method (Cash/Card): ";
+                cin >> method;
+                cout << "Enter Payment Status (Pending/Approved): ";
+                cin >> status;
+                b1.setBillId(bId);
+                b1.setAmount(amt);
+                b1.setTax(tax);
+                b1.setPaymentDetails(tid, method, status);
+                cout << "-> Bill #" << b1.getBillId()
+                     << " | Total: $" << b1.getFinalTotal() << endl;
+                cout << "-> ";
+                b1.showPaymentInfo();
+                break;
+            }
+            case 4: {
+                int qty;
+                cout << "Enter quantity sold for current bill: ";
+                cin >> qty;
+                report.addBillToReport(b1, qty);
+                cout << "-> Total Items Sold: " << report.getTotalItemsSold()
+                     << " | Total Revenue: $" << report.getTotalRevenue() << endl;
+                break;
+            }
+            case 5:
+                cout << "Exiting system...\n";
+                break;
+            default:
+                cout << "Invalid choice! Please select 1 to 5.\n";
+        }
+    } while (choice != 5);
     return 0;
 }
